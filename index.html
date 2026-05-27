@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventSphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="role-gate" id="roleGate" aria-label="Choose your role">
+    <div class="role-card">
+      <span class="eyebrow">Welcome</span>
+      <h1>EventSphere</h1>
+      <p>Choose how you want to enter the app. You can switch later from the top profile button.</p>
+      <div class="role-actions">
+        <button class="role-choice" data-role-choice="attendee">
+          <i data-lucide="ticket"></i>
+          <strong>Attendee</strong>
+          <span>Discover events, buy tickets, wishlist, review, network.</span>
+        </button>
+        <button class="role-choice" data-role-choice="organiser">
+          <i data-lucide="layout-dashboard"></i>
+          <strong>Organiser</strong>
+          <span>Create events, manage sales, check-ins, refunds, payouts.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <button class="brand" id="brandButton" type="button" aria-label="EventSphere home">
+        <span class="brand-mark">ES</span>
+        <span>
+          <strong>EventSphere</strong>
+          <small>Frontend lab</small>
+        </span>
+      </button>
+
+      <nav class="nav-list">
+        <a href="#discover" class="nav-link active" data-view-link="discover" data-role-nav="attendee">
+          <i data-lucide="sparkles"></i>
+          <span>Home</span>
+        </a>
+        <a href="#tickets" class="nav-link" data-view-link="tickets" data-role-nav="attendee">
+          <i data-lucide="ticket"></i>
+          <span>Tickets</span>
+        </a>
+        <a href="#organiser" class="nav-link" data-view-link="organiser" data-role-nav="organiser">
+          <i data-lucide="plus-circle"></i>
+          <span>Create</span>
+        </a>
+        <a href="#checkin" class="nav-link" data-view-link="checkin" data-role-nav="organiser">
+          <i data-lucide="scan-line"></i>
+          <span>Scan</span>
+        </a>
+        <a href="#ai" class="nav-link" data-view-link="ai" data-role-nav="organiser">
+          <i data-lucide="wand-sparkles"></i>
+          <span>AI</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-card">
+        <span class="pulse-dot"></span>
+        <p>Frontend is live</p>
+        <strong id="sidebarSignal">0 tickets stored locally</strong>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Toggle menu">
+          <i data-lucide="menu"></i>
+        </button>
+        <button class="location-chip" type="button">
+          <i data-lucide="map-pin"></i>
+          <span>Bengaluru</span>
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="search-wrap">
+          <i data-lucide="search"></i>
+          <input id="searchInput" type="search" placeholder="Search concerts, comedy, workshops..." autocomplete="off">
+        </div>
+        <button class="icon-button" id="soundToggle" aria-label="Toggle sound">
+          <i data-lucide="volume-2"></i>
+        </button>
+        <button class="icon-button" id="notificationButton" aria-label="Notifications">
+          <i data-lucide="bell"></i>
+          <span class="notification-dot"></span>
+        </button>
+        <button class="profile-chip" type="button" id="profileButton">
+          <span class="avatar">J</span>
+          <span id="roleLabel">Jay</span>
+        </button>
+      </header>
+
+      <section class="view active" id="discover" data-view="discover">
+        <div class="hero-panel reveal">
+          <div class="hero-copy">
+            <span class="eyebrow">This weekend</span>
+            <h1>Step out. Show up.</h1>
+            <p>Book live events, save plans, and carry QR tickets in one simple app.</p>
+            <div class="hero-actions">
+              <button class="primary-action" data-scroll-target="eventGrid">
+                <i data-lucide="compass"></i>
+                Explore Events
+              </button>
+              <button class="ghost-action" id="heroCreateButton">
+                <i data-lucide="calendar-plus"></i>
+                Create Event
+              </button>
+            </div>
+          </div>
+          <div class="hero-stage" aria-label="Featured event preview">
+            <div class="poster poster-large">
+              <span class="poster-kicker" id="heroDate">May 29</span>
+              <strong id="heroTitle">Neon Dev Summit</strong>
+              <small id="heroVenue">Bengaluru Convention Hub</small>
+            </div>
+            <div class="floating-stat stat-one">
+              <i data-lucide="users"></i>
+              <span id="heroRegistrations">0</span>
+              <small>registrations</small>
+            </div>
+            <div class="floating-stat stat-two">
+              <i data-lucide="qr-code"></i>
+              <span id="heroQrReady">0</span>
+              <small>QR passes</small>
+            </div>
+          </div>
+        </div>
+
+        <section class="recommendation-strip reveal">
+          <div>
+            <span class="eyebrow">For you</span>
+            <h2>Top picks nearby</h2>
+          </div>
+          <div class="mini-card-row" id="recommendationRow"></div>
+        </section>
+
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Explore</span>
+            <h2>What’s happening</h2>
+          </div>
+          <div class="filters" role="group" aria-label="Event filters">
+            <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="Tech">Tech</button>
+            <button class="filter-pill" data-filter="Design">Design</button>
+            <button class="filter-pill" data-filter="Business">Business</button>
+            <button class="filter-pill" data-filter="Free">Free</button>
+            <button class="filter-pill" data-filter="Paid">Paid</button>
+          </div>
+        </div>
+
+        <div class="advanced-filters">
+          <label>
+            City
+            <select id="cityFilter">
+              <option value="all">All cities</option>
+            </select>
+          </label>
+          <label>
+            Date
+            <select id="dateFilter">
+              <option value="all">Any date</option>
+              <option value="weekend">This weekend</option>
+              <option value="june">June</option>
+            </select>
+          </label>
+          <label>
+            Price
+            <select id="priceFilter">
+              <option value="all">Any price</option>
+              <option value="free">Free available</option>
+              <option value="paid">Paid tickets</option>
+              <option value="under500">Under Rs. 500</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="event-grid" id="eventGrid"></div>
+      </section>
+
+      <section class="view" id="tickets" data-view="tickets">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Attendee</span>
+            <h2>My Tickets</h2>
+          </div>
+          <div class="button-row">
+            <button class="ghost-action" id="downloadTicket">
+              <i data-lucide="download"></i>
+              Download
+            </button>
+            <button class="ghost-action" id="copyTicketCode">
+              <i data-lucide="copy"></i>
+              Copy Code
+            </button>
+          </div>
+        </div>
+        <div class="ticket-layout">
+          <article class="ticket-card" id="activeTicketCard">
+            <div class="empty-panel">
+              <i data-lucide="ticket"></i>
+              <h3>No ticket selected</h3>
+              <p>Book an event and your animated QR ticket will appear here.</p>
+            </div>
+          </article>
+          <div class="agenda-panel">
+            <div class="panel-head">
+              <h3>Ticket Wallet</h3>
+              <span class="status-pill" id="ticketCountPill">0 saved</span>
+            </div>
+            <div class="ticket-list" id="ticketList"></div>
+          </div>
+        </div>
+        <div class="dashboard-grid attendee-extras">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Reminders</h3>
+              <span class="status-pill" id="reminderCount">0</span>
+            </div>
+            <div class="activity-feed" id="reminderList"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Networking</h3>
+              <span class="status-pill">Opt-in</span>
+            </div>
+            <div class="activity-feed" id="networkingList"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="organiser" data-view="organiser">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Organiser</span>
+            <h2>Command Center</h2>
+          </div>
+          <div class="button-row">
+            <button class="ghost-action" id="resetDemo">
+              <i data-lucide="database"></i>
+              Load Demo
+            </button>
+            <button class="primary-action" id="openEventForm">
+              <i data-lucide="calendar-plus"></i>
+              New Event
+            </button>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <article class="metric-card"><span>Registrations</span><strong id="metricRegistrations">0</strong><small id="metricRegistrationNote">0 today</small></article>
+          <article class="metric-card"><span>Revenue</span><strong id="metricRevenue">Rs. 0</strong><small>Sandbox payments</small></article>
+          <article class="metric-card"><span>Check-ins</span><strong id="metricCheckins">0</strong><small id="metricCheckinNote">Live today</small></article>
+          <article class="metric-card"><span>Rating</span><strong id="metricRating">0.0</strong><small>Public reviews</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Ticket Mix</h3>
+              <button class="icon-button" id="refreshDashboard" aria-label="Refresh chart"><i data-lucide="refresh-cw"></i></button>
+            </div>
+            <div class="bar-chart" id="ticketMix"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Recent Registrations</h3>
+              <button class="ghost-small" id="exportCsv"><i data-lucide="file-down"></i> CSV</button>
+            </div>
+            <div class="table-list" id="registrationList"></div>
+          </section>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Refund Requests</h3>
+              <span class="status-pill" id="refundCount">0</span>
+            </div>
+            <div class="activity-feed" id="refundList"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Payout Simulation</h3>
+              <span class="status-pill">10% fee</span>
+            </div>
+            <div class="activity-feed" id="payoutList"></div>
+          </section>
+        </div>
+
+        <section class="panel event-manager-panel">
+          <div class="panel-head">
+            <h3>Event Manager</h3>
+            <span class="status-pill" id="eventCountPill">0 events</span>
+          </div>
+          <div class="manager-list" id="managerList"></div>
+        </section>
+      </section>
+
+      <section class="view" id="checkin" data-view="checkin">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Entry Desk</span>
+            <h2>QR Check-in</h2>
+          </div>
+          <div class="live-count"><span id="checkedInCount">0</span> checked in</div>
+        </div>
+        <div class="checkin-layout">
+          <section class="panel scan-panel">
+            <div class="scanner-frame">
+              <i data-lucide="scan-face"></i>
+              <span></span>
+            </div>
+            <h3>Manual QR Verification</h3>
+            <p>Paste or type a generated ticket code. The app validates whether it exists and prevents double check-ins.</p>
+            <div class="input-row">
+              <input id="checkinCode" placeholder="Example: EVS-1234-VIP" aria-label="Ticket code">
+              <button class="primary-action" id="checkinButton"><i data-lucide="badge-check"></i> Check In</button>
+            </div>
+            <div class="success-toast" id="checkinToast">Ready.</div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Entry Log</h3>
+              <span class="status-pill">Live</span>
+            </div>
+            <div class="activity-feed" id="entryLog"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="ai" data-view="ai">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">AI Tooling</span>
+            <h2>Event Intelligence Studio</h2>
+          </div>
+        </div>
+        <div class="ai-layout">
+          <section class="panel">
+            <div class="ai-provider-box">
+              <label for="aiProvider">AI provider</label>
+              <select id="aiProvider">
+                <option value="gemini">Google Gemini API</option>
+                <option value="local">Local fallback planner</option>
+              </select>
+              <label for="aiApiKey">API key</label>
+              <input id="aiApiKey" type="password" placeholder="Paste Gemini API key for real AI generation">
+              <small class="input-counter">Your key stays in this browser session and is not saved to files.</small>
+            </div>
+            <label for="aiBullets">Describe your event idea <span class="field-hint">(minimum 25 words)</span></label>
+            <textarea id="aiBullets" placeholder="Example: I want to host a student AI meetup in Delhi for beginners. It should include a hands-on prompt workshop, founder panel, live demos, and networking. Budget should stay affordable and the event should feel premium."></textarea>
+            <small class="input-counter" id="aiWordCounter">0 / 25 words</small>
+            <div class="button-row">
+              <button class="primary-action" id="generateDescription"><i data-lucide="wand-sparkles"></i> Build Event Kit</button>
+              <button class="ghost-action" id="buildSchedule"><i data-lucide="list-checks"></i> Build Schedule</button>
+            </div>
+          </section>
+          <section class="panel ai-output">
+            <div class="panel-head">
+              <h3>Generated Output</h3>
+              <button class="icon-button" id="copyDescription" aria-label="Copy description"><i data-lucide="copy"></i></button>
+            </div>
+            <p id="descriptionOutput">Paste a paragraph or bullet points. The assistant will infer the audience, format, agenda, pricing, FAQ, and promo copy.</p>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="event-modal" id="eventModal">
+    <form method="dialog">
+      <button class="icon-button modal-close" aria-label="Close"><i data-lucide="x"></i></button>
+      <div id="modalContent"></div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
